@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard ya Mteja — Scientia-juris</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe3ec;
+      --assigned: #2563eb;
+      --pending: #16a34a;
+      --decided: #dc2626;
+      --navy: #0b2239;
+      --navy-2: #153a5f;
+      --gold: #c8a45d;
+      --teal: #0d9488;
+      --ring: rgba(21, 58, 95, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(200, 164, 93, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(11, 34, 57, 0.06);
+    }
+
+    .topbar-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--navy);
+      flex-shrink: 0;
+    }
+
+    .client-name { font-weight: 700; font-size: 16px; color: var(--navy); }
+    .client-meta { font-size: 12.5px; color: var(--muted); }
+
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-logout { background: #b91c1c; color: #fff; margin-left: auto; }
+    .btn-primary { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; }
+    .btn-call { background: var(--teal); color: #fff; }
+    .btn-send { background: var(--assigned); color: #fff; }
+
+    .topbar-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-title h1 { margin: 0; font-size: 21px; color: var(--navy); letter-spacing: -0.015em; }
+    .topbar-title #info { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+    .badge-loc {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy-2);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: minmax(310px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      min-width: 0;
+      box-shadow: 0 6px 20px rgba(11, 34, 57, 0.04);
+    }
+
+    .panel + .panel { margin-top: 16px; }
+
+    .panel h2 {
+      margin: 0 0 13px;
+      font-size: 16px;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid { display: grid; gap: 11px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9.5px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--navy-2);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    textarea { min-height: 84px; resize: vertical; }
+
+    .case-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      background: var(--soft);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .case-card:hover { border-color: var(--navy-2); background: #fff; }
+    .case-card.selected { border-color: var(--navy); border-width: 2px; background: #eff6ff; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .pill-assigned { background: var(--assigned); }
+    .pill-pending { background: var(--pending); }
+    .pill-decided { background: var(--decided); }
+
+    .lawyer-box {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .court-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .meta-chip {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+    }
+
+    .messages-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      height: 270px;
+      overflow-y: auto;
+      background: #fcfcfd;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+
+    .msg-item {
+      padding: 9px 11px;
+      border-radius: 9px;
+      margin-bottom: 8px;
+      background: #f1f5f9;
+      font-size: 13px;
+    }
+
+    .msg-item.mine { background: #dbeafe; }
+
+    .msg-form { display: flex; gap: 8px; }
+
+    .call-box {
+      margin-top: 14px;
+      border: 1px solid #99f6e4;
+      background: #f0fdfa;
+      border-radius: 10px;
+      padding: 13px;
+      display: none;
+    }
+
+    .call-box iframe {
+      width: 100%;
+      height: 400px;
+      border: 0;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+
+    .site-footer {
+      width: 100%;
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .footer-links { display: flex; gap: 10px; align-items: center; }
+    .footer-links a { color: #f3e5c4; text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 880px) {
+      .grid-main { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .topbar-profile .btn-logout { margin-left: 0; width: 100%; }
+      .msg-form { flex-direction: column; }
+      .site-footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="topbar-profile">
+        <img
+          id="clientAvatar"
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Ccircle cx='26' cy='26' r='26' fill='%230b2239'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-size='17' font-weight='bold'%3EMT%3C/text%3E%3C/svg%3E"
+          alt="Picha ya Mteja"
+          class="avatar"
+        />
+        <div>
+          <div id="clientName" class="client-name">Mteja</div>
+          <div id="clientMeta" class="client-meta">Inasubiri uthibitisho</div>
+        </div>
+        <button id="btnLogout" class="btn btn-logout" type="button">Ondoka (Logout)</button>
+      </div>
+
+      <div class="topbar-title">
+        <div>
+          <h1>Dashboard ya Mteja — Scientia-juris</h1>
+          <p id="info">Inakagua akaunti...</p>
+        </div>
+        <span id="clientLocationBadge" class="badge-loc">Eneo: -</span>
+      </div>
+    </header>
+
+    <main class="grid-main">
+      <div>
+        <section class="panel">
+          <h2><span>Fungua Shauri / Ombi Jipya</span></h2>
+          <form id="formCase" class="form-grid">
+            <div>
+              <label for="caseTitle">Kichwa cha Shauri</label>
+              <input id="caseTitle" type="text" required placeholder="Mf. Madai ya Kuvunja Mkataba" />
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="caseCategory">Aina ya Kesi</label>
+                <select id="caseCategory" required>
+                  <option value="madai">Madai</option>
+                  <option value="jinai">Jinai</option>
+                </select>
+              </div>
+              <div>
+                <label for="serviceNeeded">Huduma</label>
+                <select id="serviceNeeded">
+                  <option value="kufungua_kesi">Kufungua kesi</option>
+                  <option value="utetezi_mahakamani">Utetezi mahakamani</option>
+                  <option value="kuandikiwa_mkataba">Kuandikiwa mkataba</option>
+                  <option value="ushauri_kisheria">Ushauri wa kisheria</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="pendingStage">Hatua ya Awali (Pending)</label>
+                <select id="pendingStage">
+                  <option value="mention">Mention</option>
+                  <option value="hearing">Hearing</option>
+                  <option value="defence">Defence</option>
+                </select>
+              </div>
+              <div>
+                <label for="urgency">Uharaka</label>
+                <select id="urgency">
+                  <option value="kawaida">Kawaida</option>
+                  <option value="haraka">Haraka</option>
+                  <option value="dharura">Dharura sana</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="opposingParty">Upande wa Pili (Hiari)</label>
+              <input id="opposingParty" type="text" placeholder="Jina la mtu au kampuni husika" />
+            </div>
+
+            <div>
+              <label for="caseSummary">Maelezo Mafupi</label>
+              <textarea id="caseSummary" placeholder="Eleza kiini cha shauri lako..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Wasilisha Shauri</button>
+          </form>
+          <p id="caseFeedback" style="font-size:12.5px; color:var(--muted); margin:9px 0 0;"></p>
+        </section>
+
+        <section class="panel">
+          <h2>
+            <span>Mashauri Yangu</span>
+            <small id="caseCount" style="color:var(--muted); font-weight:500;">0</small>
+          </h2>
+          <div id="myCasesList">Inapakia mashauri...</div>
+        </section>
+      </div>
+
+      <div>
+        <section class="panel">
+          <h2 id="selectedTitle">Chagua shauri lako kuona wakili aliyepangiwa</h2>
+
+          <div id="lawyerBox" class="lawyer-box">
+            Bofya shauri moja upande wa kushoto ili kuona kama limepangiwa wakili au lipo <strong>Pending</strong>.
+          </div>
+
+          <div id="courtMeta" class="court-meta" style="display:none;">
+            <div class="meta-chip"><strong>Hali:</strong> <span id="metaStatus">-</span></div>
+            <div class="meta-chip"><strong>Hatua:</strong> <span id="metaStage">-</span></div>
+            <div class="meta-chip"><strong>Mahakamani:</strong> <span id="metaInCourt">-</span></div>
+            <div class="meta-chip"><strong>Mahakama:</strong> <span id="metaCourtName">-</span></div>
+            <div class="meta-chip"><strong>Kusikilizwa Tena:</strong> <span id="metaNextDate">-</span></div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <strong>Mazungumzo ya Jalada</strong>
+            <button id="btnRequestCall" class="btn btn-call" type="button" disabled>Omba Virtual Consultation (Video)</button>
+          </div>
+
+          <div id="messagesBox" class="messages-box">
+            <p style="color:var(--muted); margin:0;">Hakuna shauri lililochaguliwa.</p>
+          </div>
+
+          <form id="formMessage" class="msg-form">
+            <input id="inputMessage" type="text" placeholder="Andika ujumbe kwa wakili wako..." disabled />
+            <button id="btnSend" class="btn btn-send" type="submit" disabled>Tuma</button>
+          </form>
+
+          <div id="callBox" class="call-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <strong id="callStatus">Inasubiri wakili apokee simu...</strong>
+              <button id="btnLeaveCall" class="btn btn-logout" type="button" style="margin-left:0;">Funga Video</button>
+            </div>
+            <div id="callFrameWrap"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; <span id="copyYear">2026</span> Scientia-juris. Haki zote zimehifadhiwa.</div>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Sera ya Faragha</a>
+        <span>•</span>
+        <a href="terms.html">Masharti</a>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, collection, query, where, orderBy,
+      onSnapshot, addDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+   // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBpOaLe1gbilOkSf5eGukKo6f2_4Y3uNCc",
+  authDomain: "scientia-juris.firebaseapp.com",
+  projectId: "scientia-juris",
+  storageBucket: "scientia-juris.firebasestorage.app",
+  messagingSenderId: "477823870765",
+  appId: "1:477823870765:web:9e7d1f99cc5e1db07655a4",
+  measurementId: "G-KPKNNCCH6W"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const info = document.getElementById("info");
+    const myCasesList = document.getElementById("myCasesList");
+    const caseCount = document.getElementById("caseCount");
+    const selectedTitle = document.getElementById("selectedTitle");
+    const lawyerBox = document.getElementById("lawyerBox");
+    const courtMeta = document.getElementById("courtMeta");
+    const messagesBox = document.getElementById("messagesBox");
+    const inputMessage = document.getElementById("inputMessage");
+    const btnSend = document.getElementById("btnSend");
+    const btnRequestCall = document.getElementById("btnRequestCall");
+    const callBox = document.getElementById("callBox");
+    const callStatus = document.getElementById("callStatus");
+    const callFrameWrap = document.getElementById("callFrameWrap");
+
+    let currentUser = null;
+    let clientProfile = {};
+    let myCases = [];
+    let selectedCaseId = null;
+    let unsubMessages = null;
+    let unsubConsult = null;
+
+    document.getElementById("copyYear").textContent = String(new Date().getFullYear());
+
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "login.html";
+    });
+
+    document.getElementById("btnLeaveCall").addEventListener("click", () => {
+      callFrameWrap.innerHTML = "";
+      callBox.style.display = "none";
+    });
+
+    const fmtDate = (ts) => ts?.toDate ? ts.toDate().toLocaleString("sw-TZ", { dateStyle: "medium", timeStyle: "short" }) : "-";
+
+    const statusPill = (status) => {
+      const s = (status || "pending").toLowerCase();
+      if (s === "decided") return `<span class="pill pill-decided">Decided</span>`;
+      if (s === "assigned") return `<span class="pill pill-assigned">Assigned</span>`;
+      return `<span class="pill pill-pending">Pending</span>`;
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        clientProfile = snap.data() || {};
+        const role = (clientProfile.role || "").trim().toLowerCase();
+        if (!snap.exists() || role !== "mteja") {
+          window.location.href = "login.html";
+          return;
+        }
+
+        currentUser = user;
+        const fullName = clientProfile.fullName || clientProfile.name || user.email.split("@")[0];
+        document.getElementById("clientName").textContent = fullName;
+        document.getElementById("clientMeta").textContent = `mteja • ${user.email}${clientProfile.phone ? ` • ${clientProfile.phone}` : ""}`;
+        document.getElementById("clientLocationBadge").textContent = `Eneo: ${clientProfile.residence || "-"}`;
+        if (clientProfile.photoURL) {
+          document.getElementById("clientAvatar").src = clientProfile.photoURL;
+        }
+        info.textContent = `Karibu, ${fullName}`;
+
+        listenMyCases(user.uid);
+      } catch (err) {
+        console.error(err);
+        info.textContent = `Kosa la uthibitisho: ${err.message}`;
+      }
+    });
+
+    function renderCases() {
+      myCasesList.innerHTML = myCases.length
+        ? ""
+        : "<p style='color:var(--muted);'>Hujafungua shauri bado. Tumia fomu ya juu kuanza.</p>";
+
+      myCases.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = `case-card ${c.id === selectedCaseId ? "selected" : ""}`;
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+            <strong>${c.caseNumber || c.id}</strong>
+            ${statusPill(c.status)}
+          </div>
+          <div style="margin-top:4px; font-weight:600;">${c.title || "Shauri"}</div>
+          <small style="color:var(--muted);">Aina: <b>${(c.category || "-").toUpperCase()}</b> • Hatua: <b>${(c.pendingStage || "mention").toUpperCase()}</b></small>
+        `;
+        card.addEventListener("click", () => selectCase(c));
+        myCasesList.appendChild(card);
+      });
+    }
+
+    function selectCase(c) {
+      selectedCaseId = c.id;
+      renderCases();
+      renderSelectedCaseDetails(c);
+
+      inputMessage.disabled = false;
+      btnSend.disabled = false;
+      btnRequestCall.disabled = false;
+
+      if (unsubMessages) unsubMessages();
+      const qMsg = query(collection(db, "cases", c.id, "messages"), orderBy("createdAt", "asc"));
+      unsubMessages = onSnapshot(qMsg, (snap) => {
+        messagesBox.innerHTML = snap.size ? "" : "<p style='color:var(--muted); margin:0;'>Hakuna ujumbe bado kwenye jalada hili.</p>";
+        snap.forEach((d) => {
+          const m = d.data();
+          const mine = m.senderId === currentUser?.uid ? "mine" : "";
+          const div = document.createElement("div");
+          div.className = `msg-item ${mine}`;
+          div.innerHTML = `<strong>${m.senderRole || "mtumiaji"}:</strong> ${m.text}<br><small style="color:var(--muted);">${fmtDate(m.createdAt)}</small>`;
+          messagesBox.appendChild(div);
+        });
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+      });
+    }
+
+    function renderSelectedCaseDetails(c) {
+      selectedTitle.textContent = `${c.caseNumber || c.id} — ${c.title || "Shauri"}`;
+
+      if (c.assignedLawyerEmail) {
+        lawyerBox.innerHTML = `
+          <strong>Wakili Wako Aliyepangiwa:</strong> ${c.assignedLawyerEmail}<br>
+          <small style="color:var(--muted);">Alipangiwa: ${fmtDate(c.assignedAt)}</small>
+        `;
+      } else {
+        const stage = (c.pendingStage || "mention").toUpperCase();
+        lawyerBox.innerHTML = `
+          <strong>Wakili:</strong> Bado hajapangiwa (<em>Pending</em> — Hatua: <b>${stage}</b>).<br>
+          <small style="color:var(--muted);">Utamuona wakili wako hapa pindi atakapopangiwa shauri hili.</small>
+        `;
+      }
+
+      courtMeta.style.display = "grid";
+      document.getElementById("metaStatus").textContent = (c.status || "pending").toUpperCase();
+      document.getElementById("metaStage").textContent = (c.pendingStage || "mention").toUpperCase();
+      document.getElementById("metaInCourt").textContent = c.inCourt ? "Ndiyo (Mahakamani)" : "Hapana (Laa)";
+      document.getElementById("metaCourtName").textContent = c.courtName || "-";
+      document.getElementById("metaNextDate").textContent = fmtDate(c.nextHearingDate);
+    }
+
+    document.getElementById("formCase").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const title = document.getElementById("caseTitle").value.trim();
+      const category = document.getElementById("caseCategory").value;
+      const serviceNeeded = document.getElementById("serviceNeeded").value;
+      const pendingStage = document.getElementById("pendingStage").value;
+      const urgency = document.getElementById("urgency").value;
+      const opposingParty = document.getElementById("opposingParty").value.trim();
+      const summary = document.getElementById("caseSummary").value.trim();
+      const caseNumber = `SJ-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+
+      const docRef = await addDoc(collection(db, "cases"), {
+        caseNumber,
+        title,
+        category,
+        serviceNeeded,
+        pendingStage,
+        urgency,
+        opposingParty,
+        summary,
+        status: "pending",
+        inCourt: false,
+        courtName: "",
+        nextHearingDate: null,
+        clientId: currentUser.uid,
+        clientEmail: currentUser.email,
+        clientName: clientProfile.fullName || clientProfile.name || currentUser.email.split("@")[0],
+        clientPhone: clientProfile.phone || "",
+        clientResidence: clientProfile.residence || "",
+        assignedLawyerId: null,
+        assignedLawyerEmail: null,
+        assignedAt: null,
+        decidedAt: null,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+
+      await addDoc(collection(db, "cases", docRef.id, "auditLogs"), {
+        action: "CASE_CREATED",
+        actorId: currentUser.uid,
+        actorRole: "mteja",
+        details: `Shauri ${caseNumber} (${category}, huduma: ${serviceNeeded}) limefunguliwa`,
+        createdAt: serverTimestamp()
+      });
+
+      e.target.reset();
+      document.getElementById("caseFeedback").textContent = `Shauri ${caseNumber} limewasilishwa na lipo Pending.`;
+    });
+
+    document.getElementById("formMessage").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = inputMessage.value.trim();
+      if (!text || !selectedCaseId || !currentUser) return;
+
+      await addDoc(collection(db, "cases", selectedCaseId, "messages"), {
+        senderId: currentUser.uid,
+        senderRole: "mteja",
+        text,
+        createdAt: serverTimestamp()
+      });
+
+      inputMessage.value = "";
+    });
+
+    btnRequestCall.addEventListener("click", async () => {
+      const selected = myCases.find((c) => c.id === selectedCaseId);
+      if (!selected || !currentUser) return;
+
+      const consultRef = await addDoc(collection(db, "consultations"), {
+        caseId: selected.id,
+        caseNumber: selected.caseNumber || selected.id,
+        clientId: currentUser.uid,
+        clientEmail: currentUser.email,
+        clientName: clientProfile.fullName || clientProfile.name || currentUser.email.split("@")[0],
+        status: "waiting",
+        roomName: "",
+        createdAt: serverTimestamp()
+      });
+
+      callBox.style.display = "block";
+      callStatus.textContent = "Ombi limetumwa. Inasubiri wakili apokee simu...";
+
+      if (unsubConsult) unsubConsult();
+      unsubConsult = onSnapshot(doc(db, "consultations", consultRef.id), (snap) => {
+        const d = snap.data();
+        if (d?.status === "in_call" && d.roomName) {
+          callStatus.textContent = `Wakili ${d.lawyerEmail || ""} amepokea simu — Video Conference imeanza`;
+          callFrameWrap.innerHTML = `<iframe src="https://meet.jit.si/${encodeURIComponent(d.roomName)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`;
+        }
+      });
+    });
+
+    function listenMyCases(uid) {
+  const qCases = query(collection(db, "cases"), where("clientId", "==", uid));
+  onSnapshot(
+    qCases,
+    (snap) => {
+      myCases = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+
+      caseCount.textContent = String(myCases.length);
+      renderCases();
+
+      if (selectedCaseId) {
+        const fresh = myCases.find((c) => c.id === selectedCaseId);
+        if (fresh) renderSelectedCaseDetails(fresh);
+      } else if (myCases.length) {
+        selectCase(myCases[0]);
+      }
+    },
+    (err) => {
+      console.error("listenMyCases error:", err);
+      myCasesList.innerHTML = `<p style="color:#b91c1c; font-size:12.5px;">Imeshindwa kupakia mashauri: ${err.message}</p>`;
+    }
+  );
+}
+const lawyerLabel = c.assignedLawyerName || c.assignedLawyerEmail;
+if (lawyerLabel) {
+  lawyerBox.innerHTML = `
+    <strong>Wakili Wako Aliyepangiwa:</strong> ${lawyerLabel}${c.assignedLawyerEmail && c.assignedLawyerName ? ` (${c.assignedLawyerEmail})` : ""}<br>
+    <small style="color:var(--muted);">Alipangiwa: ${fmtDate(c.assignedAt)}</small>
+  `;
+}
+  </script>
+</body>
+</html>

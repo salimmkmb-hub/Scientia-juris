@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masharti ya Huduma — Scientia-juris</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0f2942;
+      --accent: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header.page-header {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 24px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    main.terms-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-top: 18px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section.terms-section {
+      margin-bottom: 24px;
+    }
+
+    section.terms-section h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+      border-left: 4px solid var(--navy);
+      padding-left: 10px;
+    }
+
+    section.terms-section ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    section.terms-section li {
+      margin-bottom: 6px;
+    }
+
+    .notice {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    footer.site-footer {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      main.terms-card { padding: 20px 16px; }
+      footer.site-footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-header">
+      <div>
+        <h1>Masharti ya Huduma — Scientia-juris</h1>
+        <p>Kanuni za matumizi ya mfumo wa usimamizi wa mashauri, upangaji wa mawakili, na mashauriano ya mtandaoni</p>
+      </div>
+      <nav class="nav-actions" aria-label="Urambazaji">
+        <a class="btn-link" href="mteja.html">Dashboard ya Mteja</a>
+        <a class="btn-link" href="mwanasheria.html">Dashboard ya Mwanasheria</a>
+        <a class="btn-link" href="privacy-policy.html">Sera ya Faragha</a>
+      </nav>
+    </header>
+
+    <main class="terms-card">
+      <div class="meta-bar">
+        <div><strong>Mfumo:</strong> Scientia-juris</div>
+        <div><strong>Tarehe ya Kuanza Kutumika:</strong> <span id="effectiveDate">Desemba 2026</span></div>
+        <div><strong>Mamlaka ya Kisheria:</strong> Jamhuri ya Muungano wa Tanzania</div>
+      </div>
+
+      <section class="terms-section">
+        <h2>1. Kukubali Masharti</h2>
+        <p>
+          Kwa kufungua akaunti, kuingia kwenye mfumo (<em>login.html</em>), au kutumia dashibodi za
+          <strong>Scientia-juris</strong> (<em>mteja.html</em> na <em>mwanasheria.html</em>), unakubali kufungwa
+          na Masharti haya ya Huduma pamoja na <a href="privacy-policy.html">Sera ya Faragha</a>. Kama hukubaliani
+          na masharti haya, tafadhali usitumie mfumo.
+        </p>
+      </section>
+
+      <section class="terms-section">
+        <h2>2. Hali ya Huduma na Uwakilishi wa Kisheria</h2>
+        <ul>
+          <li><strong>Mfumo wa Usimamizi:</strong> Scientia-juris ni jukwaa la kidijitali la kuratibu mashauri ya <strong>Jinai</strong> na <strong>Madai</strong>, kufuatilia hali (<em>Pending</em>, <em>Assigned</em>, <em>Decided</em>), ratiba za mahakama, na kuunganisha mikutano ya video.</li>
+          <li><strong>Kutohakikisha Matokeo:</strong> Kuwasilisha shauri au kuomba wakili hakumaanishi moja kwa moja uhusiano rasmi wa wakili-mteja au matokeo fulani ya mahakama kabla ya uthibitisho na makubaliano rasmi (kama barua ya uwakilishi au <em>retainer agreement</em>).</li>
+          <li><strong>Mamlaka ya Mahakama:</strong> Taarifa za mahakama au tarehe za kusikilizwa tena ndani ya mfumo ni kwa ajili ya ufuatiliaji wa ndani na hazichukui nafasi ya amri rasmi au rejista za mahakama.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>3. Akaunti, Majukumu, na Usalama</h2>
+        <ul>
+          <li>Kila mtumiaji atapewa ufikiaji kulingana na jukumu lake lililothibitishwa (<em>mteja</em> au <em>mwanasheria</em>).</li>
+          <li>Unawajibika kutunza usiri wa nenosiri lako na shughuli zote zinazofanyika kupitia akaunti yako.</li>
+          <li>Mawakili wanawajibika kutumia dashibodi kwa weledi, uadilifu, na kufuata maadili ya uwakili yanayotumika nchini Tanzania.</li>
+          <li>Wateja wanapaswa kutoa taarifa sahihi na za kweli wanapofungua shauri au kuomba <em>virtual consultation</em>.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>4. Upangaji wa Mashauri na Kumbukumbu (Audit Logs)</h2>
+        <ul>
+          <li>Mashauri yaliyo <strong>Pending</strong> yanaweza kuwa katika hatua za <em>Mention</em>, <em>Hearing</em>, au <em>Defence</em> hadi yatakapopangiwa wakili (<strong>Assigned</strong>) au kuamuliwa (<strong>Decided</strong>).</li>
+          <li>Kila hatua muhimu—ikiwemo kupangiwa wakili, kusasisha taarifa za mahakama, na kupokea simu ya video—inaweza kurekodiwa kwenye <em>auditLogs</em> kwa ajili ya uwajibikaji.</li>
+          <li>Watumiaji hawaruhusiwi kujaribu kukwepa sheria za ufikiaji, kuharibu rekodi, au kuingilia akaunti za wengine.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>5. Virtual Consultation na Huduma za Nje</h2>
+        <ul>
+          <li>Mikutano ya video inaweza kuendeshwa kupitia huduma ya nje kama <strong>Jitsi Meet</strong> (<em>meet.jit.si</em>) na miundombinu ya <strong>Firebase</strong>.</li>
+          <li>Hatuhakikishi upatikanaji wa mtandao bila kukatizwa (<em>100% uptime</em>) kutokana na hitilafu za intaneti, watoa huduma wa wingu, au matengenezo ya kiufundi.</li>
+          <li>Kwa dharura za kisheria au muda wa mwisho wa mahakama (<em>limitation periods</em>), mtumiaji anapaswa kuthibitisha hatua za dharura moja kwa moja na wakili husika.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>6. Haki Miliki na Matumizi Yanayokubalika</h2>
+        <ul>
+          <li>Jina, nembo, muundo, na msimbo wa <strong>Scientia-juris</strong> ni mali ya wamiliki wake halali; hairuhusiwi kunakili au kusambaza bila idhini ya maandishi.</li>
+          <li>Hairuhusiwi kupakia maudhui haramu, ya uchochezi, ya kashfa, au nyaraka zilizo chini ya zuio la kisheria.</li>
+        </ul>
+      </section>
+
+      <section class="terms-section">
+        <h2>7. Kusitisha Ufikiaji na Ukomo wa Dhima</h2>
+        <p>
+          Tuna haki ya kusimamisha au kufunga akaunti inayokiuka Masharti haya, inayoleta hatari ya kiusalama,
+          au inayotumika kinyume na sheria. Kwa kiwango kinachoruhusiwa na sheria, <strong>Scientia-juris</strong>
+          haitawajibika kwa hasara isiyo ya moja kwa moja, upotevu wa fursa, au ucheleweshaji unaotokana na
+          sababu zilizo nje ya uwezo wake wa moja kwa moja.
+        </p>
+        <div class="notice">
+          <strong>Sheria Inayotumika:</strong> Masharti haya yatafasiriwa na kutekelezwa kwa mujibu wa sheria za
+          <strong>Jamhuri ya Muungano wa Tanzania</strong>. Kwa maswali ya kiutawala au ufafanuzi, wasiliana na
+          usimamizi wa mfumo kupitia <em>consult.html</em>.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; <span id="copyYear">2026</span> Scientia-juris. Haki zote zimehifadhiwa.</div>
+      <div class="footer-links">
+        <a href="mwanasheria.html">Dashboard</a>
+        <span>•</span>
+        <a href="privacy-policy.html">Sera ya Faragha</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const copyYear = document.getElementById("copyYear");
+    if (copyYear) {
+      copyYear.textContent = String(new Date().getFullYear());
+    }
+  </script>
+</body>
+</html>

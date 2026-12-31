@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sera ya Faragha — Scientia-juris</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --navy: #0f2942;
+      --accent: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    header.page-header {
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 24px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 0.2px;
+    }
+
+    .page-header p {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-link {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-link:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    main.policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-top: 18px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    section.policy-section {
+      margin-bottom: 24px;
+    }
+
+    section.policy-section h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--navy);
+      border-left: 4px solid var(--navy);
+      padding-left: 10px;
+    }
+
+    section.policy-section ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    section.policy-section li {
+      margin-bottom: 6px;
+    }
+
+    .notice {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    footer.site-footer {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background: var(--navy);
+      color: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      main.policy-card { padding: 20px 16px; }
+      footer.site-footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="page-header">
+      <div>
+        <h1>Sera ya Faragha — Scientia-juris</h1>
+        <p>Ulinzi wa taarifa za wateja, mawakili, majalada ya mashauri, na mashauriano ya mtandaoni</p>
+      </div>
+      <nav class="nav-actions" aria-label="Urambazaji">
+        <a class="btn-link" href="mteja.html">Dashboard ya Mteja</a>
+        <a class="btn-link" href="mwanasheria.html">Dashboard ya Mwanasheria</a>
+        <a class="btn-link" href="terms.html">Masharti</a>
+      </nav>
+    </header>
+
+    <main class="policy-card">
+      <div class="meta-bar">
+        <div><strong>Mfumo:</strong> Scientia-juris (Case Management &amp; Legal Consultation)</div>
+        <div><strong>Imesasishwa:</strong> <span id="lastUpdated">Desemba 2026</span></div>
+        <div><strong>Eneo la Huduma:</strong> Jamhuri ya Muungano wa Tanzania</div>
+      </div>
+
+      <section class="policy-section">
+        <h2>1. Utangulizi na Wigo wa Sera</h2>
+        <p>
+          Sera hii ya Faragha inaeleza jinsi <strong>Scientia-juris</strong> inavyokusanya, kutumia, kuhifadhi,
+          kushirikisha, na kulinda taarifa binafsi na za kisheria kupitia mifumo yake ya uthibitishaji
+          (<em>login.html</em>), dashibodi ya mteja (<em>mteja.html</em>), na dashibodi ya mwanasheria
+          (<em>mwanasheria.html</em>). Kwa kutumia mfumo huu, unakubali taratibu zilizoainishwa hapa.
+        </p>
+      </section>
+
+      <section class="policy-section">
+        <h2>2. Taarifa Tunazokusanya</h2>
+        <ul>
+          <li><strong>Taarifa za Akaunti na Wasifu:</strong> Jina kamili, anwani ya barua pepe, kitambulisho cha mtumiaji (UID), jukumu (<em>mteja</em> au <em>mwanasheria</em>), na picha ya wasifu (<em>avatar</em>/<em>photoURL</em>) endapo imewekwa.</li>
+          <li><strong>Taarifa za Mashauri (Cases):</strong> Namba ya kesi, kichwa cha shauri, aina ya kesi (<strong>Jinai</strong> au <strong>Madai</strong>), hali ya shauri (<strong>Pending</strong> ikijumuisha hatua kama <em>Mention</em>, <em>Hearing</em>, au <em>Defence</em>; <strong>Assigned</strong>; au <strong>Decided</strong>), maelezo ya mahakama/chumba, na tarehe ya kusikilizwa tena.</li>
+          <li><strong>Taarifa za Upangaji na Kumbukumbu (Audit Logs):</strong> Rekodi za nani alipangiwa shauri, lini alipangiwa, mabadiliko ya hali ya shauri, na muda wa hatua za kiutendaji kwa ajili ya uwajibikaji na uadilifu wa jalada.</li>
+          <li><strong>Mawasiliano na Virtual Consultation:</strong> Ujumbe wa jalada na maombi ya mikutano ya video (<em>consultations</em>), pamoja na taarifa za chumba cha mkutano zinapopokelewa na wakili.</li>
+          <li><strong>Taarifa za Kiufundi:</strong> Muda wa kuingia (<em>lastLoginAt</em>), aina ya kivinjari/kifaa, na kumbukumbu za hitilafu za mfumo kwa ajili ya usalama na utatuzi wa matatizo.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>3. Jinsi Tunavyotumia Taarifa Zako</h2>
+        <ul>
+          <li>Kuthibitisha utambulisho na kulinda ufikiaji kulingana na jukumu la mtumiaji (<em>role-based access</em>).</li>
+          <li>Kupanga mashauri ya jinai na madai, kufuatilia hatua za <em>pending</em>, na kumuwezesha mteja kuona wakili aliyepangiwa pindi anapochagua shauri lake.</li>
+          <li>Kuratibu tarehe za mahakama na kuendesha mashauriano ya video kati ya mteja na wakili husika.</li>
+          <li>Kutunza <em>audit logs</em> ili kuzuia udanganyifu, upotevu wa nyaraka, au ufikiaji usioidhinishwa.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>4. Usiri wa Kisheria na Kushirikisha Taarifa</h2>
+        <p>
+          Hatuuzi wala kukodisha taarifa zako binafsi kwa wahusika wa tatu kwa madhumuni ya matangazo.
+          Taarifa za shauri huonekana kwa wahusika waliopewa mamlaka pekee (mteja wa shauri husika na
+          wakili/usimamizi aliyepangiwa), isipokuwa pale ambapo:
+        </p>
+        <ul>
+          <li><strong>Miundombinu ya Kiufundi:</strong> Tunatumia huduma za wingu za <strong>Firebase</strong> (Authentication, Firestore, Hosting) kwa uhifadhi na usimamizi wa data.</li>
+          <li><strong>Mikutano ya Video:</strong> Vipindi vya <em>virtual consultation</em> vinaweza kuunganishwa kupitia huduma ya <strong>Jitsi Meet</strong> (<em>meet.jit.si</em>); watumiaji wanashauriwa kutoshiriki nyaraka nyeti zisizo za lazima kwenye chumba cha video kabla ya uthibitisho wa wakili.</li>
+          <li><strong>Wajibu wa Kisheria:</strong> Inahitajika kisheria, kwa amri halali ya mahakama, au kuzuia uhalifu na matumizi mabaya ya mfumo.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>5. Uhifadhi wa Data na Usalama</h2>
+        <ul>
+          <li>Tunatumia sheria za ufikiaji (<em>Firestore Security Rules</em>) na uthibitishaji wa akaunti ili kutenganisha data za wateja na mawakili.</li>
+          <li>Rekodi za mashauri na <em>audit logs</em> huhifadhiwa kwa muda unaohitajika na majukumu ya kisheria, ufuatiliaji wa mashauri, au utatuzi wa migogoro.</li>
+          <li>Ingawa tunachukua tahadhari za kiufundi na kiutawala, hakuna mfumo wa mtandao ulio salama kwa <strong>100%</strong>; tunakuhimiza utumie nenosiri imara na ubonyeze <strong>Ondoka (Logout)</strong> baada ya kumaliza kwenye kifaa cha pamoja.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>6. Haki Zako Kama Mtumiaji</h2>
+        <ul>
+          <li>Kuomba kuona au kusahihisha taarifa zako za wasifu (kama jina, picha, au mawasiliano).</li>
+          <li>Kuuliza kuhusu hali ya shauri lako, wakili aliyepangiwa, au historia ya mabadiliko ya jalada.</li>
+          <li>Kuomba kufungwa au kufutwa kwa taarifa zisizo za lazima, kwa kuzingatia mipaka ya kisheria ya uhifadhi wa nyaraka za mashauri.</li>
+        </ul>
+      </section>
+
+      <section class="policy-section">
+        <h2>7. Mabadiliko ya Sera na Mawasiliano</h2>
+        <p>
+          Tunaweza kurekebisha Sera hii mara kwa mara ili kuakisi maboresho ya <strong>Scientia-juris</strong> au
+          mabadiliko ya kisheria. Tarehe ya sasisho itaonyeshwa juu ya ukurasa huu.
+        </p>
+        <div class="notice">
+          <strong>Mawasiliano ya Faragha:</strong> Kwa maswali, malalamiko, au maombi yanayohusu faragha ya
+          data yako ndani ya Scientia-juris, wasiliana na msimamizi wa mfumo kupitia ukurasa rasmi wa
+          mawawasiliano (<em>consult.html</em>) au barua pepe rasmi ya ofisi yako ya kisheria.
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>&copy; <span id="copyYear">2026</span> Scientia-juris. Haki zote zimehifadhiwa.</div>
+      <div class="footer-links">
+        <a href="mwanasheria.html">Dashboard</a>
+        <span>•</span>
+        <a href="terms.html">Masharti</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const copyYear = document.getElementById("copyYear");
+    if (copyYear) {
+      copyYear.textContent = String(new Date().getFullYear());
+    }
+  </script>
+</body>
+</html>

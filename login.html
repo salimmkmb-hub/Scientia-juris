@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ingia au Jisajili — Scientia-juris</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe3ec;
+      --navy: #0b2239;
+      --navy-2: #153a5f;
+      --gold: #c8a45d;
+      --green: #0f766e;
+      --green-hover: #115e59;
+      --danger: #b91c1c;
+      --ring: rgba(21, 58, 95, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(200, 164, 93, 0.14), transparent 36%),
+        radial-gradient(circle at bottom left, rgba(11, 34, 57, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 390px minmax(0, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(11, 34, 57, 0.12);
+    }
+
+    /* Paneli ya Kushoto ya Kitaalamu */
+    .brand-panel {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #f8fafc;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand-panel::after {
+      content: "";
+      position: absolute;
+      inset: auto -50px -50px auto;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: rgba(200, 164, 93, 0.12);
+      pointer-events: none;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(200, 164, 93, 0.4);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #f3e5c4;
+      width: fit-content;
+    }
+
+    .brand-title {
+      margin: 22px 0 10px;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-copy {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 26px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .brand-foot {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+    }
+
+    .brand-foot a {
+      color: #f3e5c4;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .brand-foot a:hover { text-decoration: underline; }
+
+    /* Paneli ya Kulia ya Fomu */
+    .form-panel {
+      padding: 32px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .form-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .form-head h2 {
+      margin: 0;
+      font-size: 22px;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .form-head p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(11, 34, 57, 0.18);
+    }
+
+    .error-box {
+      display: none;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .section-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy-2);
+      margin: 16px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .section-tag:first-child { margin-top: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10.5px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface-soft);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--navy-2);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+
+    textarea { min-height: 84px; resize: vertical; }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .toggle-pass:hover { color: var(--navy); }
+
+    .check-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin: 14px 0 16px;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .check-row a { color: var(--navy-2); font-weight: 600; text-decoration: none; }
+    .check-row a:hover { text-decoration: underline; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12.5px 16px;
+      border: none;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      box-shadow: 0 10px 20px rgba(11, 34, 57, 0.16);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-submit:hover { transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-signup {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-hover) 100%);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.18);
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 900px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    border-radius: 16px;
+  }
+
+  .brand-panel {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 12px 10px;
+    align-items: flex-start;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .form-head h2 {
+    font-size: 20px;
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="brand-panel">
+      <div>
+        <div class="brand-badge">SCIENTIA-JURIS • eCMS</div>
+        <h1 class="brand-title">Usimamizi wa Mashauri na Mashauriano ya Kisheria</h1>
+        <p class="brand-copy">
+          Jukwaa salama linalounganisha wateja na mawakili kwa ufuatiliaji wa kesi za Jinai na Madai,
+          ratiba za mahakama, na mikutano ya video.
+        </p>
+        <ul class="feature-list">
+          <li><span class="dot"></span><span>Wasifu wa mteja hujengwa moja kwa moja baada ya usajili.</span></li>
+          <li><span class="dot"></span><span>Ombi lako la kwanza linafika moja kwa moja kwa mawakili.</span></li>
+          <li><span class="dot"></span><span>Kumbukumbu za hatua (Audit Logs) kwa uwazi na uadilifu.</span></li>
+        </ul>
+      </div>
+
+      <div class="brand-foot">
+        <span>&copy; <span id="copyYear">2026</span> Scientia-juris</span>
+        <div>
+          <a href="privacy-policy.html">Sera ya Faragha</a>
+          <span> · </span>
+          <a href="terms.html">Masharti</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="form-panel">
+      <div class="form-head">
+        <div>
+          <h2 id="formHeading">Karibu Tena</h2>
+          <p id="formSub">Ingia kwa barua pepe au namba ya simu ili kufungua dashibodi yako.</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button id="tabLogin" class="tab-btn active" type="button" role="tab">Ingia (Mwenyeji)</button>
+        <button id="tabSignup" class="tab-btn" type="button" role="tab">Jisajili (Mteja Mpya)</button>
+      </div>
+
+      <div id="errorBox" class="error-box" role="alert"></div>
+
+      <!-- FOMU YA KUINGIA (MWENYEJI) -->
+      <form id="loginForm">
+        <div class="section-tag">Utambulisho wa Akaunti</div>
+        <div class="field">
+          <label for="loginIdentifier">Barua Pepe au Namba ya Simu</label>
+          <input id="loginIdentifier" type="text" required autocomplete="username" placeholder="mf. mteja@gmail.com au 0712345678" />
+        </div>
+
+        <div class="field">
+       <label>Aina ya Akaunti ya Kuingia</label>
+       <div class="tabs" style="margin-bottom:6px;">
+       <button id="roleClient" class="tab-btn active" type="button" data-role="mteja">Mteja</button>
+        <button id="roleLawyer" class="tab-btn" type="button" data-role="mwanasheria">Wakili / Staff</button>
+       </div>
+      </div>
+
+        <div class="field">
+          <label for="loginPassword">Nenosiri (Password)</label>
+          <div class="input-wrap">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Weka nenosiri lako" />
+            <button class="toggle-pass" type="button" data-target="loginPassword">Onyesha</button>
+          </div>
+        </div>
+
+        <button class="btn-submit" type="submit">Ingia Kwenye Dashibodi</button>
+      </form>
+
+      <!-- FOMU YA KUJISAJILI (MTEJA MPYA) -->
+      <form id="signupForm" class="hidden">
+        <div class="section-tag">1. Taarifa Binafsi za Mteja</div>
+        <div class="field">
+          <label for="fullName">Majina Matatu / Kamili</label>
+          <input id="fullName" type="text" required placeholder="Mf. Juma Hassan Mwinyi" />
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="phone">Namba ya Simu</label>
+            <input id="phone" type="tel" required placeholder="Mf. 0712345678" />
+          </div>
+          <div class="field">
+            <label for="email">Barua Pepe (Email)</label>
+            <input id="email" type="email" required placeholder="mf. juma@example.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="residence">Mahali Unapoishi / Kukaa</label>
+          <input id="residence" type="text" required placeholder="Mf. Tambukareli, Dodoma" />
+        </div>
+
+        <div class="section-tag">2. Mahitaji ya Kisheria Kabla ya Kupokelewa</div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="serviceNeeded">Huduma Unayohitaji</label>
+            <select id="serviceNeeded" required>
+              <option value="kufungua_kesi">Kufungua kesi</option>
+              <option value="utetezi_mahakamani">Kuhitaji utetezi mahakamani</option>
+              <option value="kuandikiwa_mkataba">Kuandikiwa mkataba</option>
+              <option value="ushauri_kisheria">Kuomba ushauri wa kisheria</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="caseType">Aina ya Shauri</label>
+            <select id="caseType" required>
+              <option value="madai">Madai</option>
+              <option value="jinai">Jinai</option>
+              <option value="nyingine">Nyingine / Uandaaji</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="opposingParty">Upande wa Pili (Conflict Check)</label>
+            <input id="opposingParty" type="text" placeholder="Jina la mtu au kampuni husika" />
+          </div>
+          <div class="field">
+            <label for="urgency">Uharaka wa Shauri</label>
+            <select id="urgency">
+              <option value="kawaida">Kawaida</option>
+              <option value="haraka">Haraka (Kuna tarehe ya mahakama)</option>
+              <option value="dharura">Dharura sana</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="summary">Muhtasari Mfupi wa Mahitaji / Tukio</label>
+          <textarea id="summary" required placeholder="Eleza kwa ufupi unachohitaji wakili ajue kabla ya kukupokea..."></textarea>
+        </div>
+
+        <div class="section-tag">3. Usalama na Idhini</div>
+        <div class="field">
+          <label for="signupPassword">Tengeneza Nenosiri</label>
+          <div class="input-wrap">
+            <input id="signupPassword" type="password" minlength="6" required autocomplete="new-password" placeholder="Angalau herufi 6" />
+            <button class="toggle-pass" type="button" data-target="signupPassword">Onyesha</button>
+          </div>
+        </div>
+
+        <label class="check-row">
+          <input id="consentAccepted" type="checkbox" required />
+          <span>
+            Ninathibitisha taarifa hizi ni za kweli na ninakubali
+            <a href="privacy-policy.html">Sera ya Faragha</a> na
+            <a href="terms.html">Masharti ya Huduma</a>.
+          </span>
+        </label>
+
+        <button class="btn-submit btn-signup" type="submit">Jisajili na Tuma Ombi kwa Wakili</button>
+      </form>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import {
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, addDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBpOaLe1gbilOkSf5eGukKo6f2_4Y3uNCc",
+  authDomain: "scientia-juris.firebaseapp.com",
+  projectId: "scientia-juris",
+  storageBucket: "scientia-juris.firebasestorage.app",
+  messagingSenderId: "477823870765",
+  appId: "1:477823870765:web:9e7d1f99cc5e1db07655a4",
+  measurementId: "G-KPKNNCCH6W"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    document.getElementById("copyYear").textContent = String(new Date().getFullYear());
+
+    const errorBox = document.getElementById("errorBox");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const tabLogin = document.getElementById("tabLogin");
+    const tabSignup = document.getElementById("tabSignup");
+    const formHeading = document.getElementById("formHeading");
+    const formSub = document.getElementById("formSub");
+
+    const showError = (msg) => {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    };
+    const clearError = () => {
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
+    };
+
+    function pelekaDashboard(role) {
+      const r = (role || "").trim().toLowerCase();
+      window.location.href = r === "mwanasheria" ? "mwanasheria.html" : "mteja.html";
+    }
+
+    document.querySelectorAll(".toggle-pass").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.target);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "Ficha" : "Onyesha";
+      });
+    });
+
+    tabLogin.addEventListener("click", () => {
+      clearError();
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      signupForm.classList.add("hidden");
+      formHeading.textContent = "Karibu Tena";
+      formSub.textContent = "Ingia kwa barua pepe au namba ya simu ili kufungua dashibodi yako.";
+    });
+
+    tabSignup.addEventListener("click", () => {
+      clearError();
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      signupForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      formHeading.textContent = "Usajili wa Mteja Mpya";
+      formSub.textContent = "Jaza taarifa zako ili kuunda wasifu na kutuma ombi la kisheria kwa wakili.";
+    });
+
+    let selectedLoginRole = "mteja";
+const roleClient = document.getElementById("roleClient");
+const roleLawyer = document.getElementById("roleLawyer");
+
+// Weka barua pepe za mawakili walioidhinishwa (herufi ndogo)
+const APPROVED_LAWYERS = [
+  "salimmkmb@gmail.com",
+  "wakili.mwenza@example.com"
+];
+
+roleClient?.addEventListener("click", () => {
+  selectedLoginRole = "mteja";
+  roleClient.classList.add("active");
+  roleLawyer?.classList.remove("active");
+});
+
+roleLawyer?.addEventListener("click", () => {
+  selectedLoginRole = "mwanasheria";
+  roleLawyer.classList.add("active");
+  roleClient?.classList.remove("active");
+});
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+      const btn = loginForm.querySelector("button[type='submit']");
+      btn.disabled = true;
+
+      let identifier = document.getElementById("loginIdentifier").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        if (!identifier.includes("@")) {
+          const qPhone = query(collection(db, "users"), where("phone", "==", identifier));
+          const snapPhone = await getDocs(qPhone);
+          if (snapPhone.empty || !snapPhone.docs[0].data().email) {
+            showError("Namba ya simu haikupatikana. Tumia barua pepe uliyosajilia.");
+            btn.disabled = false;
+            return;
+          }
+          identifier = snapPhone.docs[0].data().email;
+        }
+
+        const cred = await signInWithEmailAndPassword(auth, identifier, password);
+       const userRef = doc(db, "users", cred.user.uid);
+const userSnap = await getDoc(userRef);
+const userData = userSnap.data() || {};
+let role = (userData.role || "").trim().toLowerCase();
+const emailLower = (cred.user.email || "").trim().toLowerCase();
+
+if (selectedLoginRole === "mwanasheria") {
+  const isApprovedLawyer = role === "mwanasheria" || APPROVED_LAWYERS.includes(emailLower);
+  if (!isApprovedLawyer) {
+    showError("Akaunti hii haijaidhinishwa kuingia kama Wakili / Staff.");
+    btn.disabled = false;
+    return;
+  }
+  role = "mwanasheria";
+  await setDoc(userRef, {
+    role: "mwanasheria",
+    email: cred.user.email,
+    lastLoginAt: serverTimestamp()
+  }, { merge: true });
+} else {
+  if (!role) role = "mteja";
+  await setDoc(userRef, { lastLoginAt: serverTimestamp() }, { merge: true });
+}
+
+pelekaDashboard(role);
+
+await setDoc(doc(db, "users", cred.user.uid), { lastLoginAt: serverTimestamp() }, { merge: true });
+pelekaDashboard(role);
+      } catch (err) {
+        showError(`Kosa la kuingia: ${err.message}`);
+        btn.disabled = false;
+      }
+    });
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+      const btn = signupForm.querySelector("button[type='submit']");
+      btn.disabled = true;
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const residence = document.getElementById("residence").value.trim();
+      const serviceNeeded = document.getElementById("serviceNeeded").value;
+      const caseType = document.getElementById("caseType").value;
+      const opposingParty = document.getElementById("opposingParty").value.trim();
+      const urgency = document.getElementById("urgency").value;
+      const summary = document.getElementById("summary").value.trim();
+      const password = document.getElementById("signupPassword").value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(cred.user, { displayName: fullName });
+
+        await setDoc(doc(db, "users", cred.user.uid), {
+          fullName,
+          phone,
+          email,
+          residence,
+          role: "mteja",
+          createdAt: serverTimestamp(),
+          lastLoginAt: serverTimestamp()
+        });
+
+        const caseNumber = `SJ-${new Date().getFullYear()}-${String(Math.floor(1000 + Math.random() * 9000))}`;
+        const caseRef = await addDoc(collection(db, "cases"), {
+          caseNumber,
+          title: `${serviceNeeded.replaceAll("_", " ")} — ${fullName}`,
+          category: caseType === "jinai" ? "jinai" : "madai",
+          serviceNeeded,
+          opposingParty,
+          urgency,
+          summary,
+          status: "pending",
+          pendingStage: "mention",
+          inCourt: false,
+          courtName: "",
+          nextHearingDate: null,
+          clientId: cred.user.uid,
+          clientName: fullName,
+          clientPhone: phone,
+          clientEmail: email,
+          clientResidence: residence,
+          assignedLawyerId: null,
+          assignedLawyerEmail: null,
+          assignedAt: null,
+          decidedAt: null,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+
+        await addDoc(collection(db, "cases", caseRef.id, "auditLogs"), {
+          action: "CLIENT_INTAKE_SUBMITTED",
+          actorId: cred.user.uid,
+          actorRole: "mteja",
+          details: `Usajili na ombi la huduma (${serviceNeeded}) limewasilishwa`,
+          createdAt: serverTimestamp()
+        });
+
+        pelekaDashboard("mteja");
+      } catch (err) {
+        showError(`Kosa la kujisajili: ${err.message}`);
+        btn.disabled = false;
+      }
+    });
+    
+  </script>
+</body>
+</html>
