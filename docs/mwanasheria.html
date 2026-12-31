@@ -844,9 +844,20 @@ const firebaseConfig = {
               acceptedAt: serverTimestamp()
             });
 
-            callBox.style.display = "block";
-            callStatus.textContent = `Mkutano wa Video: ${item.clientName || item.clientEmail || "Mteja"} (${roomName})`;
-            callFrameWrap.innerHTML = `<iframe src="https://meet.jit.si/${encodeURIComponent(roomName)}" allow="camera; microphone; fullscreen; display-capture"></iframe>`;
+            const meetUrl = `https://meet.jit.si/${encodeURIComponent(roomName)}`;
+callBox.style.display = "block";
+callStatus.textContent = `Mkutano wa Video: ${item.clientName || item.clientEmail || "Mteja"} (${roomName})`;
+callFrameWrap.innerHTML = `
+  <div style="padding:18px; background:#fff; border:1px solid #dbe3ec; border-radius:10px; margin-top:10px; text-align:center;">
+    <p style="margin:0 0 12px; font-size:13.5px; color:#0f172a;">
+      Bofya hapa chini kufungua mkutano wa video na mteja kwenye tab mpya:
+    </p>
+    <a href="${meetUrl}" target="_blank" rel="noopener noreferrer"
+       style="display:inline-block; background:#0d9488; color:#fff; padding:11px 20px; border-radius:8px; text-decoration:none; font-weight:700;">
+      Fungua Video Call na Mteja
+    </a>
+  </div>
+`;
           });
 
           consultationsList.appendChild(div);
