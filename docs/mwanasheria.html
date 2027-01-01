@@ -365,6 +365,17 @@
         <button id="btnLogout" class="btn btn-logout" type="button">Ondoka (Logout)</button>
       </div>
     </header>
+    <section class="panel" id="globalSearchPanel" style="margin-bottom:14px;">
+  <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <input id="globalSearchInput" type="search"
+      placeholder="Tafuta jina la mteja, kesi, video call, wakili, mahakama..."
+      style="flex:1; min-width:240px; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px;">
+    <button id="btnGlobalSearch" class="btn btn-primary" type="button">Tafuta Kote</button>
+    <button id="btnClearGlobalSearch" class="btn" type="button">Futa Chterio</button>
+  </div>
+
+  <div id="globalSearchResults" style="display:none; margin-top:12px;"></div>
+</section>
 
     <!-- KADI 3 ZA TAKWIMU -->
     <section class="stats-grid">
@@ -404,7 +415,7 @@
               <th>Namba ya Kesi</th>
               <th>Mteja</th>
               <th>Aina</th>
-              <th>Mahakamani?</th>
+              <th>Mahakamani</th>
               <th>Mahakama / Chumba</th>
               <th>Kusikilizwa Tena</th>
               <th>Hatua</th>
@@ -507,6 +518,102 @@ const firebaseConfig = {
   measurementId: "G-KPKNNCCH6W"
 };
 
+let allConsultations = [];
+
+// Weka mstari huu ndani ya onSnapshot ya listenConsultations() baada ya snap.forEach:
+// allConsultations = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+// runGlobalRelatedSearch();
+
+function matchesQuery(parts, q) {
+  if (!q) return false;
+  const hay = parts.filter(Boolean).join(" ").toLowerCase();
+  const terms = q.split(/\s+/).filter(Boolean);
+  return terms.every((t) => hay.includes(t));
+}
+
+function runGlobalRelatedSearch() {
+  const q = (document.getElementById("globalSearchInput")?.value || "").trim().toLowerCase();
+  const box = document.getElementById("globalSearchResults");
+  if (!box) return;
+
+  if (!q) {
+    box.style.display = "none";
+    box.innerHTML = "";
+    renderRequests();
+    if (typeof renderCourtTable === "function") renderCourtTable();
+    return;
+  }
+
+  const matchedCases = (allCases || []).filter((c) =>
+    matchesQuery([
+      c.caseNumber, c.id, c.title, c.clientName, c.clientEmail, c.clientPhone,
+      c.clientResidence, c.opposingParty, c.category, c.serviceNeeded,
+      c.status, c.pendingStage, c.assignedLawyerEmail, c.courtName, c.courtRoom
+    ], q)
+  );
+
+  const matchedCalls = (allConsultations || []).filter((item) =>
+    matchesQuery([
+      item.caseNumber, item.caseId, item.clientName, item.clientEmail,
+      item.lawyerEmail, item.status, item.roomName, item.meetUrl
+    ], q)
+  );
+
+  const matchedCourt = (allCases || []).filter((c) => {
+    const hasCourtInfo = c.inCourt || c.courtName || c.nextHearingDate || c.pendingStage === "hearing";
+    return hasCourtInfo && matchesQuery([
+      c.caseNumber, c.id, c.clientName, c.clientEmail, c.courtName,
+      c.courtRoom, c.nextHearingDate, c.pendingStage, c.assignedLawyerEmail
+    ], q);
+  });
+
+  const renderGroup = (title, rows, formatter) => `
+    <div style="margin-bottom:12px;">
+      <div style="font-weight:700; margin-bottom:6px;">${title} (${rows.length})</div>
+      ${
+        rows.length
+          ? rows.map((r) => `<div style="padding:8px 10px; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px; background:#fff;">${formatter(r)}</div>`).join("")
+          : `<div style="color:var(--muted); font-size:13px;">Hakuna matokeo.</div>`
+      }
+    </div>
+  `;
+
+  box.style.display = "block";
+  box.innerHTML =
+    renderGroup("Kupangiwa / Majalada", matchedCases, (c) =>
+      `<strong>${c.caseNumber || c.id}</strong> — ${c.clientName || c.clientEmail || "Mteja"} • Hali: <b>${c.status || "pending"}</b> • Hatua: <b>${c.pendingStage || "-"}</b> • Wakili: ${c.assignedLawyerEmail || "Hajapangiwa"}`
+    ) +
+    renderGroup("Maombi ya Video Call", matchedCalls, (item) =>
+      `<strong>${item.caseNumber || item.caseId || "Simu"}</strong> — ${item.clientName || item.clientEmail || "Mteja"} • Hali: <b>${item.status || "waiting"}</b> • Wakili: ${item.lawyerEmail || "-"}`
+    ) +
+    renderGroup("Kusilizwa / Mahakama", matchedCourt, (c) =>
+  `<strong>${c.caseNumber || c.id}</strong> — ${c.clientName || c.clientEmail || "Mteja"} • Mahakama: <b>${c.courtName || "-"}</b> • Tarehe: <b>${formatHearingDate(c.nextHearingDate)}</b>`
+    );
+
+  // Chuja pia kadi za maombi ya chini ziendane na jina lililotafutwa
+  const syncInput = document.getElementById("searchCases");
+  if (syncInput) syncInput.value = q;
+  renderRequests();
+}
+function formatHearingDate(val) {
+  if (!val) return "-";
+  if (typeof fmtDate === "function") return fmtDate(val);
+  if (typeof val?.toDate === "function") return val.toDate().toLocaleString("sw-TZ");
+  if (typeof val === "object" && "seconds" in val) {
+    return new Date(val.seconds * 1000).toLocaleString("sw-TZ");
+  }
+  const d = new Date(val);
+  return Number.isNaN(d.getTime()) ? "-" : d.toLocaleString("sw-TZ");
+}
+document.getElementById("globalSearchInput")?.addEventListener("input", runGlobalRelatedSearch);
+document.getElementById("btnGlobalSearch")?.addEventListener("click", runGlobalRelatedSearch);
+document.getElementById("btnClearGlobalSearch")?.addEventListener("click", () => {
+  const input = document.getElementById("globalSearchInput");
+  const syncInput = document.getElementById("searchCases");
+  if (input) input.value = "";
+  if (syncInput) syncInput.value = "";
+  runGlobalRelatedSearch();
+});
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -628,6 +735,8 @@ const firebaseConfig = {
       renderLawyerHeader();
       listenCases();
       listenConsultations();
+      document.getElementById("searchCases")?.addEventListener("input", renderRequests);
+  document.getElementById("filterStatus")?.addEventListener("change", renderRequests);
     });
 
     function listenCases() {
@@ -651,10 +760,25 @@ const firebaseConfig = {
     }
 
     function renderRequests() {
-      const pendingOrNew = allCases.filter((c) => (c.status || "pending") !== "decided");
-      document.getElementById("reqCount").textContent = String(pendingOrNew.length);
-      requestsList.innerHTML = pendingOrNew.length ? "" : "<p style='color:var(--muted);'>Hakuna maombi mapya kwa sasa.</p>";
+  const q = (document.getElementById("searchCases")?.value || "").trim().toLowerCase();
+  const statusFilter = (document.getElementById("filterStatus")?.value || "all").toLowerCase();
 
+  const pendingOrNew = allCases.filter((c) => {
+    const st = String(c.status || "pending").toLowerCase();
+    if (st === "decided") return false;
+    if (statusFilter !== "all" && st !== statusFilter) return false;
+    if (!q) return true;
+
+    const hay = [
+      c.caseNumber, c.id, c.title, c.clientName, c.clientEmail,
+      c.clientPhone, c.region, c.opponent, c.assignedLawyerEmail, c.assignedLawyerName
+    ].filter(Boolean).join(" ").toLowerCase();
+
+    return hay.includes(q);
+  });
+
+  document.getElementById("reqCount").textContent = String(pendingOrNew.length);
+  requestsList.innerHTML = pendingOrNew.length ? "" : "<p style='color:var(--muted);'>Hakuna maombi mapya kwa sasa.</p>";
       pendingOrNew.forEach((c) => {
         const div = document.createElement("div");
         div.className = "request-card";
@@ -680,10 +804,12 @@ const firebaseConfig = {
               <option value="decided" ${c.status === "decided" ? "selected" : ""}>Decided</option>
             </select>
             <select class="sel-stage">
-              <option value="mention" ${c.pendingStage === "mention" ? "selected" : ""}>Hatua: Mention</option>
-              <option value="hearing" ${c.pendingStage === "hearing" ? "selected" : ""}>Hatua: Hearing</option>
-              <option value="defence" ${c.pendingStage === "defence" ? "selected" : ""}>Hatua: Defence</option>
+              <option value="mention" ${c.pendingStage === "mention" ? "selected" : ""}>Hatua: kutajwa</option>
+              <option value="hearing" ${c.pendingStage === "hearing" ? "selected" : ""}>Hatua: Kusikilizwa</option>
+              <option value="defence" ${c.pendingStage === "defence" ? "selected" : ""}>Hatua: Utetezi</option>
+              <option value="judgment" ${c.pendingStage === "judgment" ? "selected" : ""}>Hatua: Hukumu/Maamuzi</option>
             </select>
+            <button class="btn btn-warning btn-emergency" type="button">Dharura / Badili Wakili</button>
             <button class="btn btn-primary btn-save-assign" type="button">Hifadhi Upangaji</button>
           </div>
         `;
@@ -715,6 +841,12 @@ const firebaseConfig = {
             createdAt: serverTimestamp()
           });
         });
+        div.querySelector(".btn-emergency").addEventListener("click", async () => {
+  const reason = prompt("Sababu ya dharura / kubadili wakili:", "Dharura ya wakili");
+  if (reason === null) return;
+  await reassignCaseToPending(c.id, reason.trim() || "Dharura ya wakili");
+  alert("Shauri limerudishwa Pending na audit log imehifadhiwa.");
+});
 
         requestsList.appendChild(div);
       });
@@ -821,6 +953,7 @@ const firebaseConfig = {
     function listenConsultations() {
       const qCons = query(collection(db, "consultations"), orderBy("createdAt", "desc"));
       onSnapshot(qCons, (snap) => {
+        
         consultationsList.innerHTML = snap.size ? "" : "<p style='color:var(--muted);'>Hakuna maombi ya video kwa sasa.</p>";
         snap.forEach((d) => {
           const item = d.data();
@@ -859,11 +992,41 @@ callFrameWrap.innerHTML = `
   </div>
 `;
           });
+          const btnDeleteCall = document.createElement("button");
+btnDeleteCall.type = "button";
+btnDeleteCall.textContent = "Futa";
+btnDeleteCall.className = "btn btn-danger";
+btnDeleteCall.addEventListener("click", async () => {
+  if (!confirm("Una uhakika unataka kufuta ombi hili la video call?")) return;
+  await deleteDoc(doc(db, "consultations", d.id));
+});
+div.appendChild(btnDeleteCall);
+
+consultationsList.appendChild(div);
 
           consultationsList.appendChild(div);
         });
       });
     }
+    async function reassignCaseToPending(caseId, reason = "Dharura ya wakili") {
+  await updateDoc(doc(db, "cases", caseId), {
+    status: "pending",
+    assignedLawyerId: null,
+    assignedLawyerEmail: null,
+    assignedLawyerName: null,
+    reassignedReason: reason,
+    updatedAt: serverTimestamp()
+  });
+
+  await addDoc(collection(db, "cases", caseId, "auditLogs"), {
+    action: "CASE_REASSIGNED",
+    actorId: currentUser.uid,
+    actorRole: "mwanasheria",
+    details: `Upangaji umebadilishwa kurudi Pending (${reason})`,
+    createdAt: serverTimestamp()
+  });
+}
+
   </script>
 </body>
 </html>

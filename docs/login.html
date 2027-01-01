@@ -374,7 +374,7 @@
   <div class="auth-shell">
     <aside class="brand-panel">
       <div>
-        <div class="brand-badge">SCIENTIA-JURIS • eCMS</div>
+        <div class="brand-badge">SCIENTIA-JURIS • E-service</div>
         <h1 class="brand-title">Usimamizi wa Mashauri na Mashauriano ya Kisheria</h1>
         <p class="brand-copy">
           Jukwaa salama linalounganisha wateja na mawakili kwa ufuatiliaji wa kesi za Jinai na Madai,
@@ -390,9 +390,9 @@
       <div class="brand-foot">
         <span>&copy; <span id="copyYear">2026</span> Scientia-juris</span>
         <div>
-          <a href="privacy-policy.html">Sera ya Faragha</a>
+          <a href="service-privacy.html">Sera ya Faragha</a>
           <span> · </span>
-          <a href="terms.html">Masharti</a>
+          <a href="masharti.html">Vigezo na Masharti</a>
         </div>
       </div>
     </aside>
@@ -400,14 +400,14 @@
     <main class="form-panel">
       <div class="form-head">
         <div>
-          <h2 id="formHeading">Karibu Tena</h2>
-          <p id="formSub">Ingia kwa barua pepe au namba ya simu ili kufungua dashibodi yako.</p>
+          <h2 id="formHeading">Karibu Scientia-juris</h2>
+          <p id="formSub">Ingia kwa barua pepe au namba ya simu ili kufungua ukurasa wako.</p>
         </div>
       </div>
 
       <div class="tabs" role="tablist">
-        <button id="tabLogin" class="tab-btn active" type="button" role="tab">Ingia (Mwenyeji)</button>
-        <button id="tabSignup" class="tab-btn" type="button" role="tab">Jisajili (Mteja Mpya)</button>
+        <button id="tabLogin" class="tab-btn active" type="button" role="tab">Ingia</button>
+        <button id="tabSignup" class="tab-btn" type="button" role="tab">Jisajili</button>
       </div>
 
       <div id="errorBox" class="error-box" role="alert"></div>
@@ -424,7 +424,7 @@
        <label>Aina ya Akaunti ya Kuingia</label>
        <div class="tabs" style="margin-bottom:6px;">
        <button id="roleClient" class="tab-btn active" type="button" data-role="mteja">Mteja</button>
-        <button id="roleLawyer" class="tab-btn" type="button" data-role="mwanasheria">Wakili / Staff</button>
+        <button id="roleLawyer" class="tab-btn" type="button" data-role="mwanasheria">Wakili</button>
        </div>
       </div>
 
@@ -436,7 +436,7 @@
           </div>
         </div>
 
-        <button class="btn-submit" type="submit">Ingia Kwenye Dashibodi</button>
+        <button class="btn-submit" type="submit">Ingia Kwenye Ukurasa</button>
       </form>
 
       <!-- FOMU YA KUJISAJILI (MTEJA MPYA) -->
@@ -450,7 +450,7 @@
         <div class="grid-2">
           <div class="field">
             <label for="phone">Namba ya Simu</label>
-            <input id="phone" type="tel" required placeholder="Mf. 0712345678" />
+            <input id="phone" type="tel" required placeholder="Mf. +255......" />
           </div>
           <div class="field">
             <label for="email">Barua Pepe (Email)</label>
@@ -470,6 +470,7 @@
             <select id="serviceNeeded" required>
               <option value="kufungua_kesi">Kufungua kesi</option>
               <option value="utetezi_mahakamani">Kuhitaji utetezi mahakamani</option>
+              <option value="utetezi_mahakamani">Kukata Rufaa</option>
               <option value="kuandikiwa_mkataba">Kuandikiwa mkataba</option>
               <option value="ushauri_kisheria">Kuomba ushauri wa kisheria</option>
             </select>
@@ -591,7 +592,7 @@ const firebaseConfig = {
       tabSignup.classList.remove("active");
       loginForm.classList.remove("hidden");
       signupForm.classList.add("hidden");
-      formHeading.textContent = "Karibu Tena";
+      formHeading.textContent = "Karibu Scientia-juris";
       formSub.textContent = "Ingia kwa barua pepe au namba ya simu ili kufungua dashibodi yako.";
     });
 
@@ -732,7 +733,7 @@ pelekaDashboard(role);
           clientId: cred.user.uid,
           clientName: fullName,
           clientPhone: phone,
-          clientEmail: email,
+          clientEmail: email,GIT ADD .
           clientResidence: residence,
           assignedLawyerId: null,
           assignedLawyerEmail: null,
